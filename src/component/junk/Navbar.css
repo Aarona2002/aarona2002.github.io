@@ -1,0 +1,222 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 12px 24px;
+}
+
+/* ✅ GLASSY NAVBAR — FIXED, NO SHIFT ON ZOOM */
+.nav-left {
+  display: flex;
+  background-color: rgba(64, 12, 124, 0.8); /* Semi-transparent for glass effect */
+  backdrop-filter: blur(10px); /* Glass blur */
+  padding: 12px 24px;
+  gap: 2rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0; 
+  width: 100%;
+  box-sizing: border-box; /* ✅ Prevents padding breaking layout */
+  z-index: 1000;
+  border-bottom: 1px solid rgba(216, 22, 255, 0.2);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+body {
+  background: #853ed6;
+  color: white;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  padding-top: 70px;
+}
+
+html {
+  height: 100%;
+  margin: 0;
+  overflow-x: hidden; /* ✅ Prevents screen from moving sideways */
+}
+
+/* Bravo Six Going Dark */
+body.dark-mode {
+  background-color: #121212;
+  color: #e6e6e6;
+}
+
+body.dark-mode .nav-left {
+  background-color: rgba(18, 18, 18, 0.85);
+  border-bottom: 1px solid rgba(216, 22, 255, 0.3);
+  box-shadow: 0 4px 12px rgba(216, 22, 255, 0.1);
+}
+
+body.dark-mode .nav-links li a {
+  color: #d4bfff;
+}
+
+/* ✅ Lock Left | Center | Right layout */
+.logo {
+  color: #fff;
+  font-size: 22px;
+  font-weight: bold;
+  flex: 0 0 auto; /* ✅ Does not expand */
+}
+
+/* ✅ Center Navigation — Always Balanced */
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+/* NAV LINKS STYLE */
+.nav-links li a {
+  top: 22px;
+   left:-200px;
+  text-decoration: none;
+  position: relative;
+  color: white;
+  font-size: 1.05rem;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* highlighter */
+.nav-links li a:hover {
+  border-color: #d816ff;
+  background-color: #ec8eff1a;
+  box-shadow: 0 0 10px rgba(216, 22, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Toggle Button ✨ */
+.theme-toggle {
+  
+  flex: 0 0 auto; 
+  width: 40px; 
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.theme-toggle:hover 
+{
+  border-color: #d816ff;
+  background-color: #ec8eff1a;
+  box-shadow: 0 0 10px rgba(216, 22, 255, 0.3);
+  transform: translateY(-2px);
+}
+.App .nav-left .theme-toggle{
+ position:relative;
+ top:11px;
+}
+
+
+/* the lesbians */
+.icon {
+  font-size: 22px;
+  position:relative;
+  display: block; /* ✅ Prevent inline offset */
+  transition: transform 0.25s ease, opacity 0.4s ease;
+}
+
+.sun {
+  filter: drop-shadow(0 0 4px rgba(255, 255, 150, 0.4));
+}
+
+.moon {
+  filter: drop-shadow(0 0 6px rgba(150, 200, 255, 0.6));
+}
+
+.theme-toggle:hover .icon {
+  transform: scale(1.1);
+}
+
+/* Footer */
+.footer {
+  background-color: #400c7c;
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  margin-top: auto;
+  border-top: 1px solid #d816ff;
+}
+
+.nav-spacer 
+{
+  flex: 1 1 auto; /* ✅ pushes icon to the far right */
+}
+
+.page 
+{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* Profile Section */
+.page.profile 
+{
+  background: linear-gradient(to right, #e6bbff, #ec58ff);
+}
+
+/* About Section */
+.page.about 
+{
+  background: linear-gradient(to right, #ffc0e7, #ff6dc7);
+}
+
+/* Contact Section */
+.page.contact 
+{
+  background: linear-gradient(to right, #fca5bb, #ff4b81);
+}
+
+.page h1 
+{
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.page p 
+{
+  max-width: 600px;
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+/* 🌙 Dark Mode */
+body.dark-mode .page.profile,
+body.dark-mode .page.about,
+body.dark-mode .page.contact 
+{
+  background: #21132b;
+  opacity: 0.9;
+}
+
+body.dark-mode .page h1,
+body.dark-mode .page p 
+{
+  color: #e6e6e6;
+  opacity: 0.9;
+}
+body,
+.page,
+.page h1,
+.page p {
+  transition: background-color 0.5s ease, color 0.5s ease;
+}

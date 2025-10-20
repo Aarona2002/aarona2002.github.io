@@ -1,0 +1,287 @@
+/* === PROFILE PAGE COLORS UPDATED — FORCE GRADIENT + WHITE TEXT === */
+
+/* Ensure gradient overrides any other background rules */
+.page.profile {
+  background: radial-gradient(circle at top left, #3a001c, #8b0039) !important;
+  color: #ffffff !important; /* force white text */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 1rem;
+  overflow: hidden;
+}
+
+/* Force all text inside the profile page to white (overrides other color rules) */
+.page.profile,
+.page.profile * {
+  color: #ffffff !important;
+}
+
+/* Profile container/layout (unchanged aside from colors) */
+.profile-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  max-width: 1100px;
+  width: 100%;
+  padding: 2rem;
+}
+
+/* Profile Image */
+.profile-image {
+  flex: 1 1 300px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.profile-image img {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ff1f4c; /* neon red accent */
+  box-shadow: 0 0 30px #ff003c; /* red neon glow */
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  
+}
+.glow-text {
+  color: #fff;
+  text-shadow:
+    0 0 10px #ff1f4c,
+    0 0 20px #d816ff,
+    0 0 40px #ff1f4c,
+    0 0 60px #d816ff;
+  animation: colorShift 3s infinite alternate ease-in-out;
+}
+
+/* Color shifting animation */
+@keyframes colorShift {
+  0% {
+    text-shadow:
+      0 0 10px #ff1f4c,
+      0 0 20px #d816ff,
+      0 0 40px #ff1f4c,
+      0 0 60px #d816ff;
+    color: #ff4da6;
+  }
+  100% {
+    text-shadow:
+      0 0 10px #d816ff,
+      0 0 20px #ff1f4c,
+      0 0 40px #d816ff,
+      0 0 60px #ff1f4c;
+    color: #ff8ccf;
+  }
+}
+
+.profile-image img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px #ff003c;
+}
+
+/* Profile Text */
+.profile-content {
+  flex: 1 1 400px;
+  text-align: left;
+  animation: fadeIn 1s ease forwards;
+}
+
+/* Headings retain layout but color forced white by the page selector above */
+.profile-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.profile-content h3 {
+  font-size: 1.6rem;
+  color: #ff8ccf !important; /* keep subtle accent for subtitle while text remains readable */
+  margin-bottom: 1rem;
+}
+
+/* Highlighted name color — smoothly shifts between red and purple */
+.highlight {
+  font-weight: 700;
+  color: #ff1f4c; /* start red */
+  text-shadow:
+    0 0 10px #ff1f4c,
+    0 0 20px #d816ff,
+    0 0 40px #ff1f4c,
+    0 0 60px #d816ff;
+  animation: colorShift 3s infinite alternate ease-in-out;
+}
+
+/* Role text color */
+.role {
+  color: #ff8ccf !important;
+}
+
+/* Paragraphs */
+.profile-content p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  opacity: 0.95;
+  max-width: 500px;
+  color: #ffffff !important;
+  text-shadow: 0 0 8px #d816ff; /* subtle glow on dark background */
+}
+
+/* Social Links */
+.social-links {
+  display: flex;
+  gap: 1.5rem;
+  margin: 1.8rem 0;
+}
+
+.social-links a {
+  color: #ff1f4c !important;
+  font-size: 1.8rem;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-links a:hover {
+  color: #ff8ccf !important;
+  transform: scale(1.2);
+}
+
+/* Button */
+.cta-btn {
+  background: linear-gradient(to right, #3a001c, #8b0039);
+  border: none;
+  padding: 0.8rem 1.8rem;
+  border-radius: 10px;
+  color: #ffffff !important;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 0 15px #ff1f4c;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px #ff003c;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .profile-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile-content {
+    text-align: center;
+  }
+
+  .profile-image img {
+    width: 230px;
+    height: 230px;
+  }
+}
+
+/* Dark Mode Support — force the dark-mode gradient and keep text white */
+body.dark-mode .page.profile {
+  background: radial-gradient(circle at top left, #1a0026, #40004b) !important;
+  color: #ffffff !important;
+}
+
+/* Dark-mode image/border/glow adjustments */
+body.dark-mode .profile-image img {
+  border: 3px solid #ff003c !important;
+  box-shadow: 0 0 30px #ff1f4c !important;
+}
+
+body.dark-mode .profile-image img:hover {
+  box-shadow: 0 0 40px #ff1f4c !important;
+}
+
+/* Dark Mode variant — same animation, slightly darker tones */
+body.dark-mode .highlight {
+  color: #d816ff;
+  text-shadow:
+    0 0 10px #ff003c,
+    0 0 20px #c170ff,
+    0 0 40px #ff003c,
+    0 0 60px #c170ff;
+  animation: colorShift 3s infinite alternate ease-in-out;
+}
+
+
+body.dark-mode .role {
+  color: #ff8ccf !important;
+}
+
+body.dark-mode .social-links a {
+  color: #ff003c !important;
+}
+
+body.dark-mode .social-links a:hover {
+  color: #ff1f4c !important;
+}
+
+body.dark-mode .cta-btn {
+  background: linear-gradient(to right, #1a0026, #40004b) !important;
+  box-shadow: 0 0 15px #ff003c !important;
+}
+
+body.dark-mode .cta-btn:hover {
+  box-shadow: 0 0 20px #ff1f4c !important;
+}
+
+/* Animated Role Text (color override for pseudo-element) */
+.role::after {
+  content: "3D Modeling Artist";
+  color: #ff8ccf !important;
+  animation: changeRole 6s infinite;
+}
+
+@keyframes changeRole {
+  0%, 45% {
+    content: "3D Modeling Artist";
+  }
+  55%, 100% {
+    content: "Pixel Artist";
+  }
+}
+
+
+/* Keyframes for red ↔ purple color shifting */
+@keyframes colorShift {
+  0% {
+    color: #ff1f4c;
+    text-shadow:
+      0 0 10px #ff1f4c,
+      0 0 20px #ff1f4c,
+      0 0 40px #ff1f4c;
+  }
+  50% {
+    color: #d816ff;
+    text-shadow:
+      0 0 10px #d816ff,
+      0 0 20px #d816ff,
+      0 0 40px #d816ff;
+  }
+  100% {
+    color: #ff1f4c;
+    text-shadow:
+      0 0 10px #ff1f4c,
+      0 0 20px #ff1f4c,
+      0 0 40px #ff1f4c;
+  }
+}

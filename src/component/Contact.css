@@ -1,0 +1,202 @@
+/* === CONTACT PAGE COLORS UPDATED (IMAGE PRESERVED) === */
+
+.page.contact {
+  background: url("https://cdn.pixabay.com/photo/2021/07/09/21/55/cherry-flowers-6399054_1280.png")
+    no-repeat center center/cover;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem;
+  color: #fff;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.page.contact,
+.page.contact * {
+  color: #ffffff !important;
+}
+
+/* Glassy overlay for contrast */
+.page.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #3a001ca6, #8b0039a6);
+  backdrop-filter: blur(5px);
+  z-index: 0;
+}
+
+.contact-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 900px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 3rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px #ff4da6;
+  backdrop-filter: blur(10px);
+}
+
+/* Heading */
+.contact-container h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #ffffff !important;
+  text-shadow:
+    0 0 10px #ff1f4c,
+    0 0 20px #d816ff,
+    0 0 40px #ff1f4c,
+    0 0 60px #d816ff;
+  animation: colorShift 3s infinite alternate ease-in-out;
+  position: relative;
+  z-index: 10;
+}
+
+/* Form Styles */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.form-row input {
+  flex: 1;
+  min-width: 200px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #ffffff33;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #ffffffb3;
+  color: #ffffff !important;
+  text-shadow: 0 0 8px #d816ff; /* subtle glow on dark background */
+}
+
+input:focus,
+textarea:focus {
+  background:  #ffffffb3;
+  box-shadow: 0 0 10px #ff4da6;
+}
+
+/* Button */
+.send-btn {
+  background: linear-gradient(to right, #3a001c, #8b0039);
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 1.5rem;
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-top: 0.5rem;
+  box-shadow: 0 0 15px #ff4da6;
+}
+
+.send-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px #ff8ccf;
+}
+
+/* Contact Info */
+.contact-info {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.contact-info div {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  width: 250px;
+  transition: background 0.3s ease;
+  box-shadow: 0 0 10px #ff4da6;
+}
+
+.contact-info div:hover {
+  background: #ffffff40;
+  box-shadow: 0 0 15px #ff8ccf;
+}
+
+.contact-info h3 {
+  color: #ffffff4d;
+  margin-bottom: 0.3rem;
+  color: #ffffff !important;
+  text-shadow: 0 0 8px #d816ff; /* subtle glow on dark background */
+}
+
+/* Dark Mode */
+body.dark-mode .page.contact {
+  background: url("https://cdn.pixabay.com/photo/2021/07/09/21/55/cherry-flowers-6399054_1280.png")
+    no-repeat center center/cover;
+}
+
+body.dark-mode .page.contact::before {
+  background: linear-gradient(to right, #1a0026b3, #40004bb3);
+}
+
+body.dark-mode .contact-container h1 {
+  color: #d816ff;
+  text-shadow:
+    0 0 10px #ff003c,
+    0 0 20px #c170ff,
+    0 0 40px #ff003c,
+    0 0 60px #c170ff;
+  animation: colorShift 3s infinite alternate ease-in-out;
+}
+
+body.dark-mode .contact-container h1 {
+  color: #d816ff;
+  text-shadow: 0 0 10px #c170ff;
+}
+
+body.dark-mode input:focus,
+body.dark-mode textarea:focus {
+  box-shadow: 0 0 10px #d816ff;
+}
+
+body.dark-mode .send-btn {
+  background: linear-gradient(to right, #1a0026, #40004b);
+  box-shadow: 0 0 15px #d816ff;
+}
+
+body.dark-mode .send-btn:hover {
+  box-shadow: 0 0 20px #c170ff;
+}
+
+body.dark-mode .contact-info div {
+  box-shadow: 0 0 10px #d816ff;
+}
+
+body.dark-mode .contact-info div:hover {
+  box-shadow: 0 0 15px #c170ff;
+}
+
+body.dark-mode .contact-info h3 {
+  color:  #ffffffb3;
+  color: #ffffff !important;
+  text-shadow: 0 0 8px #d816ff; /* subtle glow on dark background */
+}

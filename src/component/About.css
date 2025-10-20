@@ -1,0 +1,142 @@
+/* === ABOUT PAGE COLORS UPDATED === */
+
+.page.about {
+  background: linear-gradient(to right, #3a001c, #8b0039);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 2rem;
+  min-height: 100vh;
+  text-align: center;
+}
+
+.about-container h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #ffffff !important;
+  text-shadow:
+    0 0 10px #ff1f4c,
+    0 0 20px #d816ff,
+    0 0 40px #ff1f4c,
+    0 0 60px #d816ff;
+  animation: colorShift 3s infinite alternate ease-in-out;
+  position: relative;
+  z-index: 10;
+}
+
+.about-container h1 {
+  font-size: 2.5rem;
+  color: #ff4da6;
+  text-shadow: 0 0 10px #ff8ccf;
+  margin-bottom: 1rem;
+}
+
+.intro {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  opacity: 0.9;
+  margin-bottom: 3rem;
+  max-width: 750px;
+  margin-left: auto;
+  margin-right: auto;
+  color: #ffffff !important; /* make text pure white */
+  text-shadow: 0 0 8px #ff4da6; /* optional soft white-pink glow */
+
+
+}
+
+/* Skills Section */
+.skills-section {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Individual Skill */
+.skill {
+  text-align: left;
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: #ff8ccf;
+}
+
+/* Battery Style Progress */
+.battery {
+  width: 100%;
+  height: 25px;
+  border-radius: 8px;
+  border: 2px solid #ff4da6;
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.battery::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: -10px;
+  width: 6px;
+  height: 17px;
+  background: #ff4da6;
+  border-radius: 2px;
+}
+
+.level {
+  height: 100%;
+  background: linear-gradient(to right, #ff4da6, #ff8ccf);
+  border-radius: 6px 0 0 6px;
+  transition: width 1s ease-out;
+  box-shadow: 0 0 10px #ff8ccf;
+}
+
+/* Hover animation for fun */
+.skill:hover .level {
+  box-shadow: 0 0 20px #ff8ccf;
+}
+body.dark-mode .intro {
+  color: #ffffff !important;
+  text-shadow: 0 0 8px #d816ff; /* subtle glow on dark background */
+}
+
+/* Dark Mode Support */
+body.dark-mode .page.about {
+  background: linear-gradient(to right, #1a0026, #40004b);
+}
+
+body.dark-mode .about-container h1 {
+  color: #ffffff;
+  text-shadow:
+    0 0 10px #ff003c,
+    0 0 20px #c170ff,
+    0 0 40px #ff003c,
+    0 0 60px #c170ff;
+  animation: colorShift 3s infinite alternate ease-in-out;
+}
+
+body.dark-mode .about-container h1 {
+  color: #d816ff;
+  text-shadow: 0 0 10px #c170ff;
+}
+
+body.dark-mode .battery {
+  border-color: #d816ff;
+}
+
+body.dark-mode .battery::after {
+  background: #d816ff;
+}
+
+body.dark-mode .level {
+  background: linear-gradient(to right, #d816ff, #c170ff);
+  box-shadow: 0 0 10px #c170ff;
+}
+
+body.dark-mode .skill-header {
+  color: #c170ff;
+}

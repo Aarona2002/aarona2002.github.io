@@ -1,0 +1,236 @@
+/* === NAVBAR COLORS UPDATED === */
+
+/* Base Layout */
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 12px 24px;
+}
+
+/* Glassy Navbar */
+.nav-left {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(to right, #3a001c, #8b0039); /* solid gradient */
+  /* backdrop-filter: blur(10px); */ /* remove transparency */
+  padding: 12px 24px;
+  gap: 1rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
+  box-sizing: border-box;
+  border-bottom: 1px solid #ff4da6;
+  box-shadow: 0 4px 10px #ff8ccf;
+  transition: background-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+
+/* Body */
+body {
+  background: linear-gradient(to right, #3a001c, #8b0039);
+  color: white;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  padding-top: 70px;
+}
+
+html {
+  height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Dark Mode */
+body.dark-mode {
+  background: linear-gradient(to right, #1a0026, #40004b);
+  color: #e6e6e6;
+}
+
+body.dark-mode .nav-left {
+  background: linear-gradient(to right, #1a0026, #40004b);
+  border-bottom: 1px solid #d816ff;
+  box-shadow: 0 4px 12px #c170ff;
+}
+
+body.dark-mode .nav-links li a {
+  color: #ffffff;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo img {
+  height: 40px;  /* Adjust size */
+  width: auto;
+  border-radius: 6px; /* Optional rounded corners */
+  filter: drop-shadow(0 0 4px #ff8ccf); /* Matches your pink glow theme */
+  transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.05);
+}
+
+/* Navigation Links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  flex-grow: 1; /* Let links take available middle space */
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  position: relative;
+  color: #fff;
+  font-size: 1.05rem;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: color 0.3s ease,
+  border-color 0.3s ease,
+  background-color 0.3s ease,
+  box-shadow 0.3s ease,
+              transform 0.3s ease;
+
+}
+
+.nav-links li a:hover {
+  border-color: #ff4da6;
+  background-color: #ff8ccf33;
+  box-shadow: 0 0 10px #ff8ccf;
+  transform: translateY(-2px);
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.theme-toggle:hover {
+  border-color: #ff4da6;
+  background-color: #ff8ccf33;
+  box-shadow: 0 0 10px #ff8ccf;
+  transform: translateY(-2px);
+}
+
+.App .nav-left .theme-toggle {
+  position: relative;
+  top: 11px;
+}
+
+/* Icons */
+.icon {
+  font-size: 22px;
+  position: relative;
+  display: block;
+  transition: transform 0.25s ease, opacity 0.4s ease;
+}
+
+.sun {
+  filter: drop-shadow(0 0 4px #ff8ccf);
+}
+
+.moon {
+  filter: drop-shadow(0 0 6px #c170ff);
+}
+
+.theme-toggle:hover .icon {
+  transform: scale(1.1);
+}
+
+/* Footer */
+.footer {
+  background: linear-gradient(to right, #3a001c, #8b0039);
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  margin-top: auto;
+  border-top: 1px solid #ff4da6;
+  box-shadow: 0 0 15px #ff8ccf;
+}
+
+body.dark-mode .footer {
+  background: linear-gradient(to right, #1a0026, #40004b);
+  border-top: 1px solid #d816ff;
+  box-shadow: 0 0 15px #c170ff;
+}
+
+/* Page Styling */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* Profile Section */
+.page.profile {
+  background: linear-gradient(to right, #3a001c, #8b0039);
+}
+
+/* About Section */
+.page.about {
+  background: linear-gradient(to right, #3a001c, #8b0039);
+}
+
+/* Contact Section */
+.page.contact {
+  background: linear-gradient(to right, #3a001c, #8b0039);
+}
+
+/* Dark Mode Variants */
+body.dark-mode .page.profile,
+body.dark-mode .page.about,
+body.dark-mode .page.contact {
+  background: linear-gradient(to right, #1a0026, #40004b);
+  opacity: 0.95;
+}
+
+body.dark-mode .page h1,
+body.dark-mode .page p {
+  color: #d816ff;
+  opacity: 0.9;
+}
+
+.page h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.page p {
+  max-width: 600px;
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+body,
+.page,
+.page h1,
+.page p {
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
